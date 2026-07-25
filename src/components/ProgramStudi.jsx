@@ -49,7 +49,7 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 filter === 'all'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               {p.all}
@@ -59,7 +59,7 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 filter === 'sarjana'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               {p.sarjana}
@@ -69,7 +69,7 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 filter === 'diploma'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               {p.diploma}
@@ -102,29 +102,39 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
                         🏆 UNGGUL
                       </span>
                     ) : (
-                      <span className="px-2.5 py-0.5 rounded bg-blue-900/40 text-blue-300 text-[10px] font-bold">
+                      <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold ${
+                        isDarkMode ? 'bg-blue-900/40 text-blue-300' : 'bg-blue-100 text-blue-900'
+                      }`}>
                         {prodi.accreditation.split('(')[0]}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-base font-bold mb-1 hover:text-[#c69214] transition-colors leading-snug">
+                  <h3 className={`text-base font-bold mb-1 transition-colors leading-snug ${
+                    isDarkMode ? 'hover:text-[#c69214]' : 'hover:text-[#003265]'
+                  }`}>
                     {prodi.title}
                   </h3>
-                  <p className="text-xs text-[#c69214] font-bold mb-3">{prodi.degree}</p>
+                  <p className={`text-xs font-bold mb-3 ${
+                    isDarkMode ? 'text-[#c69214]' : 'text-[#003265]'
+                  }`}>{prodi.degree}</p>
 
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-3">
+                  <p className={`text-xs leading-relaxed mb-4 line-clamp-3 ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-600 font-medium'
+                  }`}>
                     {prodi.desc}
                   </p>
 
-                  <div className="space-y-1.5 mb-4 py-2 border-t border-b border-blue-900/40 text-[11px] text-slate-400">
+                  <div className={`space-y-1.5 mb-4 py-2 border-t border-b text-[11px] ${
+                    isDarkMode ? 'border-blue-900/40 text-slate-300' : 'border-slate-200 text-slate-600 font-medium'
+                  }`}>
                     <div className="flex justify-between">
                       <span>{p.durationLabel}</span>
-                      <span className="font-semibold text-slate-200">{prodi.duration}</span>
+                      <span className={`font-semibold ${isDarkMode ? 'text-slate-200' : 'text-slate-900'}`}>{prodi.duration}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{p.creditsLabel}</span>
-                      <span className="font-semibold text-slate-200">{prodi.credits}</span>
+                      <span className={`font-semibold ${isDarkMode ? 'text-slate-200' : 'text-slate-900'}`}>{prodi.credits}</span>
                     </div>
                   </div>
                 </div>
@@ -180,7 +190,7 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
             <div className="space-y-5 text-xs sm:text-sm">
               <div>
                 <h4 className="font-bold text-[#c69214] mb-1 uppercase tracking-wider">{p.descOverview}</h4>
-                <p className="text-slate-300 leading-relaxed">{selectedProdi.desc}</p>
+                <p className={`leading-relaxed ${isDarkMode ? 'text-slate-300' : 'text-slate-700'}`}>{selectedProdi.desc}</p>
               </div>
 
               <div>
@@ -189,7 +199,9 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {selectedProdi.careers.map((career, idx) => (
-                    <div key={idx} className="p-2.5 rounded-lg bg-slate-900/60 border border-blue-900/40 text-xs flex items-center gap-2">
+                    <div key={idx} className={`p-2.5 rounded-lg border text-xs flex items-center gap-2 ${
+                      isDarkMode ? 'bg-slate-900/60 border-blue-900/40 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+                    }`}>
                       <CheckCircle2 className="w-4 h-4 text-[#c69214] flex-shrink-0" />
                       <span>{career}</span>
                     </div>
@@ -198,8 +210,8 @@ export default function ProgramStudi({ isDarkMode, lang, t }) {
               </div>
 
               <div className="pt-4 border-t border-blue-900/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-xs text-slate-400">
-                  {p.creditsLabel} <strong className="text-white">{selectedProdi.credits}</strong> • {p.durationLabel} <strong className="text-white">{selectedProdi.duration}</strong>
+                <div className={`text-xs ${isDarkMode ? 'text-slate-400' : 'text-slate-600'}`}>
+                  {p.creditsLabel} <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>{selectedProdi.credits}</strong> • {p.durationLabel} <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>{selectedProdi.duration}</strong>
                 </div>
                 <a
                   href="#pmb"

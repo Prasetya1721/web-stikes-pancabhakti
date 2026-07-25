@@ -83,8 +83,8 @@ export default function SubdomainsHub({ isDarkMode, lang, t }) {
   ];
 
   return (
-    <section id="sisfo" className={`py-16 relative border-y border-blue-900/40 transition-colors ${
-      isDarkMode ? 'bg-[#001936]' : 'bg-slate-100'
+    <section id="sisfo" className={`py-16 relative border-y transition-colors ${
+      isDarkMode ? 'bg-[#001936] border-blue-900/40' : 'bg-slate-100 border-slate-200'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -96,7 +96,7 @@ export default function SubdomainsHub({ isDarkMode, lang, t }) {
             {s.title}
           </h2>
           <div className="utokyo-heading-line" />
-          <p className="text-xs sm:text-sm text-slate-400 mt-2">
+          <p className={`text-xs sm:text-sm mt-2 ${isDarkMode ? 'text-slate-400' : 'text-slate-600 font-medium'}`}>
             {s.subtitle}
           </p>
         </div>
@@ -121,22 +121,30 @@ export default function SubdomainsHub({ isDarkMode, lang, t }) {
                     <div className="w-9 h-9 rounded-lg bg-[#003265] text-[#c69214] flex items-center justify-center font-bold">
                       <IconComp className="w-5 h-5" />
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#c69214]/20 text-amber-300">
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      isDarkMode ? 'bg-[#c69214]/20 text-amber-300' : 'bg-amber-100 text-amber-900'
+                    }`}>
                       {sub.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold mb-1.5 group-hover:text-[#c69214] transition-colors flex items-center justify-between">
+                  <h3 className={`text-base font-bold mb-1.5 transition-colors flex items-center justify-between ${
+                    isDarkMode ? 'group-hover:text-[#c69214]' : 'group-hover:text-[#003265]'
+                  }`}>
                     <span>{sub.name}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100" />
                   </h3>
 
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">
+                  <p className={`text-xs leading-relaxed mb-4 line-clamp-2 ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-600 font-medium'
+                  }`}>
                     {sub.description}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-blue-900/30 flex items-center justify-between text-[11px] font-semibold text-[#003265] dark:text-amber-400">
+                <div className={`pt-2 border-t flex items-center justify-between text-[11px] font-semibold ${
+                  isDarkMode ? 'border-blue-900/30 text-amber-400' : 'border-slate-200 text-[#003265]'
+                }`}>
                   <span>{sub.tag}</span>
                   <span className="group-hover:translate-x-1 transition-transform">{s.accessBtn}</span>
                 </div>

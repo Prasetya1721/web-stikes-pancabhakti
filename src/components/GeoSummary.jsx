@@ -47,21 +47,29 @@ export default function GeoSummary({ isDarkMode, lang, t }) {
                     <div className="w-10 h-10 rounded-lg bg-[#003265] text-[#c69214] flex items-center justify-center font-bold">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+                    <span className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                      isDarkMode ? 'text-amber-400' : 'text-[#b0810f]'
+                    }`}>
                       {item.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold mb-2 group-hover:text-[#c69214] transition-colors leading-snug">
+                  <h3 className={`text-base font-bold mb-2 transition-colors leading-snug ${
+                    isDarkMode ? 'group-hover:text-[#c69214]' : 'group-hover:text-[#003265]'
+                  }`}>
                     {item.title}
                   </h3>
 
-                  <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  <p className={`text-xs leading-relaxed mb-6 ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-600 font-medium'
+                  }`}>
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-blue-900/30 flex items-center justify-between text-xs font-bold text-[#003265] dark:text-amber-400">
+                <div className={`pt-3 border-t flex items-center justify-between text-xs font-bold ${
+                  isDarkMode ? 'border-blue-900/40 text-amber-400' : 'border-slate-200 text-[#003265]'
+                }`}>
                   <span>{w.learnMore}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

@@ -137,7 +137,7 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   activeCategory === cat.key
                     ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                    : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200')
+                    : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm')
                 }`}
               >
                 {cat.label}
@@ -174,21 +174,29 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
                 </div>
 
                 <div className="p-5">
-                  <div className="text-[11px] text-slate-400 mb-1 flex items-center gap-1 font-medium">
+                  <div className={`text-[11px] mb-1 flex items-center gap-1 font-medium ${
+                    isDarkMode ? 'text-slate-400' : 'text-slate-500'
+                  }`}>
                     <Calendar className="w-3.5 h-3.5 text-[#c69214]" /> {item.date}
                   </div>
 
-                  <h3 className="text-base font-bold line-clamp-2 mb-2 hover:text-[#c69214] transition-colors leading-snug">
+                  <h3 className={`text-base font-bold line-clamp-2 mb-2 transition-colors leading-snug ${
+                    isDarkMode ? 'hover:text-[#c69214]' : 'hover:text-[#003265]'
+                  }`}>
                     {item.title}
                   </h3>
 
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-4">
+                  <p className={`text-xs line-clamp-2 leading-relaxed mb-4 ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-600 font-medium'
+                  }`}>
                     {item.snippet}
                   </p>
                 </div>
               </div>
 
-              <div className="px-5 pb-4 pt-2 border-t border-blue-900/30 flex items-center justify-between text-xs font-bold text-[#003265] dark:text-amber-400">
+              <div className={`px-5 pb-4 pt-2 border-t flex items-center justify-between text-xs font-bold ${
+                isDarkMode ? 'border-blue-900/30 text-amber-400' : 'border-slate-200 text-[#003265]'
+              }`}>
                 <span>{n.readStory}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -251,7 +259,9 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
               />
             </div>
 
-            <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal whitespace-pre-line mb-8">
+            <div className={`space-y-4 text-xs sm:text-sm leading-relaxed font-normal whitespace-pre-line mb-8 ${
+              isDarkMode ? 'text-slate-300' : 'text-slate-700'
+            }`}>
               {selectedArticle.content}
             </div>
 

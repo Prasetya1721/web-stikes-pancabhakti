@@ -73,7 +73,7 @@ export default function KemahasiswaanSection({ isDarkMode, lang, t }) {
                 <div
                   key={item.id}
                   className={`utokyo-card p-4 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center gap-4 ${
-                    isDarkMode ? 'bg-[#00264d] border-blue-900/60 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                    isDarkMode ? 'bg-[#00264d] border-blue-900/60 text-white' : 'bg-slate-50 border-slate-200 text-slate-900 shadow-sm'
                   }`}
                 >
                   {/* UTokyo Date Box Badge */}
@@ -85,18 +85,24 @@ export default function KemahasiswaanSection({ isDarkMode, lang, t }) {
 
                   {/* Details */}
                   <div className="flex-1">
-                    <h3 className="text-base font-bold mb-1 hover:text-[#c69214] transition-colors leading-snug">
+                    <h3 className={`text-base font-bold mb-1 transition-colors leading-snug ${
+                      isDarkMode ? 'hover:text-[#c69214]' : 'hover:text-[#003265]'
+                    }`}>
                       {item.title}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-1.5">
+                    <div className={`flex flex-wrap items-center gap-3 text-xs mb-1.5 ${
+                      isDarkMode ? 'text-slate-400' : 'text-slate-600 font-medium'
+                    }`}>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#c69214]" /> {item.time}
                       </span>
                       <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-amber-400" /> {item.location}
+                        <MapPin className="w-3.5 h-3.5 text-amber-500" /> {item.location}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 line-clamp-2">{item.desc}</p>
+                    <p className={`text-xs line-clamp-2 ${
+                      isDarkMode ? 'text-slate-400' : 'text-slate-600 font-medium'
+                    }`}>{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -130,7 +136,7 @@ export default function KemahasiswaanSection({ isDarkMode, lang, t }) {
                 <div
                   key={idx}
                   className={`p-4 rounded-xl border flex items-start gap-3 ${
-                    isDarkMode ? 'bg-[#00264d] border-blue-900/60 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                    isDarkMode ? 'bg-[#00264d] border-blue-900/60 text-white' : 'bg-slate-50 border-slate-200 text-slate-900 shadow-sm'
                   }`}
                 >
                   <div className="p-2 rounded-lg bg-[#003265] text-[#c69214] flex-shrink-0 mt-0.5">
@@ -138,7 +144,9 @@ export default function KemahasiswaanSection({ isDarkMode, lang, t }) {
                   </div>
                   <div>
                     <h4 className="text-xs sm:text-sm font-bold">{partner.name}</h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{partner.desc}</p>
+                    <p className={`text-[11px] mt-0.5 ${
+                      isDarkMode ? 'text-slate-400' : 'text-slate-600 font-medium'
+                    }`}>{partner.desc}</p>
                   </div>
                 </div>
               ))}

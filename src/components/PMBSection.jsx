@@ -83,7 +83,7 @@ export default function PMBSection({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'jalur'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               {p.tabRoutes}
@@ -93,7 +93,7 @@ export default function PMBSection({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'kalkulator'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               <Calculator className="w-3.5 h-3.5 text-amber-400" />
@@ -104,7 +104,7 @@ export default function PMBSection({ isDarkMode, lang, t }) {
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'alur'
                   ? 'bg-[#003265] text-[#c69214] border border-[#c69214]'
-                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200')
+                  : (isDarkMode ? 'bg-[#00264d] text-slate-300 hover:text-white' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 shadow-sm')
               }`}
             >
               {p.tabGuide}
@@ -128,18 +128,22 @@ export default function PMBSection({ isDarkMode, lang, t }) {
               >
                 <div>
                   <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold inline-block mb-3 ${
-                    idx === 1 ? 'bg-[#c69214] text-slate-950 font-extrabold' : 'bg-amber-500/20 text-amber-300'
+                    idx === 1 ? 'bg-[#c69214] text-slate-950 font-extrabold' : (isDarkMode ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-900 font-bold')
                   }`}>
                     {route.badge}
                   </span>
                   <h3 className="text-lg font-bold mb-2">{route.title}</h3>
-                  <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                  <p className={`text-xs mb-4 leading-relaxed ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-600 font-medium'
+                  }`}>
                     {route.desc}
                   </p>
-                  <ul className="space-y-2 text-xs text-slate-300 mb-6">
+                  <ul className={`space-y-2 text-xs mb-6 ${
+                    isDarkMode ? 'text-slate-300' : 'text-slate-700 font-medium'
+                  }`}>
                     {route.points.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#c69214]" /> {pt}
+                        <CheckCircle2 className="w-4 h-4 text-[#c69214] flex-shrink-0" /> {pt}
                       </li>
                     ))}
                   </ul>
@@ -151,7 +155,7 @@ export default function PMBSection({ isDarkMode, lang, t }) {
                   className={`w-full py-2.5 rounded-lg text-xs font-bold text-center block shadow transition-colors ${
                     idx === 1 
                       ? 'bg-[#c69214] hover:bg-amber-600 text-slate-950' 
-                      : 'bg-slate-800 hover:bg-slate-700 text-white'
+                      : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-[#003265] hover:bg-blue-900 text-white')
                   }`}
                 >
                   {route.btnText}
@@ -172,7 +176,7 @@ export default function PMBSection({ isDarkMode, lang, t }) {
               </div>
               <div>
                 <h3 className="text-lg font-bold">{p.estTitle}</h3>
-                <p className="text-xs text-slate-400">Select a degree program to estimate transparent fee structures</p>
+                <p className={`text-xs ${isDarkMode ? 'text-slate-400' : 'text-slate-600'}`}>Select a degree program to estimate transparent fee structures</p>
               </div>
             </div>
 
@@ -194,10 +198,12 @@ export default function PMBSection({ isDarkMode, lang, t }) {
                   </select>
                 </div>
 
-                <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-between">
+                <div className={`p-3 rounded-lg border flex items-center justify-between ${
+                  isDarkMode ? 'bg-blue-500/10 border-blue-500/30' : 'bg-blue-50 border-blue-200'
+                }`}>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span className="text-xs font-semibold">{p.kipCheck}</span>
+                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    <span className={`text-xs font-semibold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>{p.kipCheck}</span>
                   </div>
                   <input
                     type="checkbox"
@@ -267,7 +273,9 @@ export default function PMBSection({ isDarkMode, lang, t }) {
                   {s.step}
                 </div>
                 <h4 className="font-bold text-xs mb-1">{s.title}</h4>
-                <p className="text-[11px] text-slate-400 leading-relaxed">{s.desc}</p>
+                <p className={`text-[11px] leading-relaxed ${
+                  isDarkMode ? 'text-slate-400' : 'text-slate-600 font-medium'
+                }`}>{s.desc}</p>
               </div>
             ))}
           </div>
