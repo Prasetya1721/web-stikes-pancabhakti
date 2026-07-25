@@ -6,9 +6,9 @@ import {
   Bot, 
   User, 
   ExternalLink, 
-  Sparkles,
-  HelpCircle,
-  PhoneCall
+  Sparkles, 
+  PhoneCall,
+  ChevronRight
 } from 'lucide-react';
 
 export default function Chatbot({ isDarkMode, lang }) {
@@ -23,28 +23,33 @@ export default function Chatbot({ isDarkMode, lang }) {
       id: 1,
       sender: 'bot',
       text: lang === 'ID' 
-        ? 'Halo! 👋 Selamat datang di Asisten Layanan Informasi STIKES Panca Bhakti Pontianak. Ada yang bisa saya bantu terkait Pendaftaran PMB 2026, Program Studi, Beasiswa KIP, atau Biaya Kuliah?' 
-        : 'Hello! 👋 Welcome to STIKES Panca Bhakti Pontianak AI Assistant. How can I assist you with PMB Admissions 2026, Degree Programs, or KIP Scholarships?',
+        ? 'Halo! 👋 Selamat datang di Asisten AI Cerdas STIKES Panca Bhakti Pontianak.\n\nSaya dapat membantu Anda mencari informasi seputar:\n• Program Studi & Akreditasi UNGGUL\n• Pendaftaran PMB 2026/2027 & Syarat\n• Beasiswa KIP-Kuliah (Bebas Biaya 100%)\n• Rincian SPP & Biaya Kuliah\n• Fasilitas Lab & Rumah Sakit Praktik\n• Portal SIAKAD, Jurnal OJS & E-Library\n\nSilakan ketik pertanyaan Anda atau pilih opsi di bawah ini!' 
+        : 'Hello! 👋 Welcome to STIKES Panca Bhakti Pontianak AI Assistant.\n\nI can help you with:\n• Degree Programs & UNGGUL Accreditation\n• PMB Admissions 2026/2027 Requirements\n• KIP-Kuliah Full Scholarships\n• Tuition Fee Details & Installments\n• OSCE Labs & Clinical Hospital Partners\n• SIAKAD & Research Portals',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      showOptions: true
     }
   ];
 
   const [messages, setMessages] = useState(defaultMessages);
 
   const quickQuestions = lang === 'ID' ? [
-    'Bagaimana alur pendaftaran PMB 2026?',
-    'Apa syarat Beasiswa KIP-Kuliah?',
-    'Apa prodi Akreditasi UNGGUL?',
-    'Berapa rincian biaya SPP kuliah?',
-    'Di mana alamat lokasi kampus?',
-    'Hubungi Admin WA Langsung'
+    'Syarat pendaftaran PMB 2026',
+    'Beasiswa KIP-Kuliah 100% Bebas SPP',
+    'Program Studi Akreditasi UNGGUL',
+    'Rincian Biaya SPP per Semester',
+    'Mitra Rumah Sakit & Lahan Praktik',
+    'Visi & Misi Kampus',
+    'Fasilitas Lab & OSCE Center',
+    'Alamat & Peta Lokasi Kampus',
+    'Hubungi Admin WA (0823 5013 1717)'
   ] : [
-    'How to apply for PMB 2026?',
-    'What are KIP Scholarship requirements?',
-    'Which program has UNGGUL Accreditation?',
-    'What are the tuition fees?',
-    'Where is the campus located?',
+    'PMB 2026 Admission Requirements',
+    'KIP-Kuliah Full Scholarship Details',
+    'UNGGUL Accredited Programs',
+    'Tuition Fees Breakdown',
+    'Clinical Hospital Partners',
+    'Vision & Mission',
+    'OSCE Labs & Facilities',
+    'Campus Location & Maps',
     'Chat WA Admin Directly'
   ];
 
@@ -58,88 +63,128 @@ export default function Chatbot({ isDarkMode, lang }) {
     }
   }, [messages, isOpen]);
 
-  // Knowledge Base AI Response Logic
+  // Enhanced Smart Knowledge Engine
   const getBotResponse = (userText) => {
-    const query = userText.toLowerCase();
+    const q = userText.toLowerCase();
 
-    // 1. Akreditasi & Prodi UNGGUL
-    if (query.includes('unggul') || query.includes('akreditasi') || query.includes('prodi') || query.includes('program studi') || query.includes('jurusan')) {
+    // 1. Akreditasi UNGGUL & Daftar Prodi
+    if (q.includes('unggul') || q.includes('akreditasi') || q.includes('prodi') || q.includes('jurusan') || q.includes('program studi')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '🏆 STIKES Panca Bhakti memiliki 4 Program Studi Unggulan:\n\n1. S1 Administrasi Kesehatan (Akreditasi UNGGUL dari LLDIKTI XI)\n2. D3 Kebidanan (Akreditasi Baik Sekali LAM-PTKes)\n3. S1 Keperawatan & Profesi Ners\n4. D3 Rekam Medis & Informasi Kesehatan (RMIK)\n\nProgram Studi S1 Administrasi Kesehatan meraih Piagam Akreditasi UNGGUL resmi di Ibu Kota Nusantara (IKN).'
-          : '🏆 STIKES Panca Bhakti offers 4 flagship degree programs:\n\n1. S1 Healthcare Administration (UNGGUL Accredited)\n2. D3 Midwifery (Baik Sekali Accredited)\n3. S1 Nursing & Nurse Profession\n4. D3 Health Informatics (RMIK)'
+          ? '🏆 PROGRAM STUDI & AKREDITASI STIKES PANCA BHAKTI:\n\n1. S1 Administrasi Kesehatan (Akreditasi UNGGUL)\n   • Sertifikat resmi diserahkan oleh LLDIKTI XI di Ibu Kota Nusantara (IKN).\n   • Gelar: Sarjana Kesehatan (S.Kes.)\n\n2. D3 Kebidanan (Akreditasi Baik Sekali LAM-PTKes)\n   • Gelar: Ahli Madya Kebidanan (A.Md.Keb.)\n\n3. S1 Keperawatan & Profesi Ners (Terakreditasi LAM-PTKes)\n   • Gelar: S.Kep., Ns. (Lulusan Perawat Kompeten)\n\n4. D3 Rekam Medis & Informasi Kesehatan / RMIK (Terakreditasi LAM-PTKes)\n   • Gelar: Ahli Madya Rekam Medis (A.Md.RMIK.)'
+          : '🏆 DEGREE PROGRAMS & ACCREDITATION:\n\n1. S1 Healthcare Administration (UNGGUL Accredited)\n2. D3 Midwifery (Baik Sekali Accredited)\n3. S1 Nursing & Nurse Profession\n4. D3 Health Informatics & Medical Records (RMIK)'
       };
     }
 
-    // 2. PMB & Pendaftaran
-    if (query.includes('pmb') || query.includes('daftar') || query.includes('syarat') || query.includes('alur') || query.includes('pendaftaran') || query.includes('cbt') || query.includes('pmdk')) {
+    // 2. PMB & Syarat Pendaftaran
+    if (q.includes('syarat') || q.includes('berkas') || q.includes('pmb') || q.includes('daftar') || q.includes('pendaftaran') || q.includes('alur') || q.includes('cara daftar')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '🎓 Pendaftaran PMB TA 2026/2027 memiliki 3 Jalur:\n\n1. Jalur PMDK (Prestasi Rapor SMA/SMK Bebas Tes Tulis)\n2. Jalur Reguler (Ujian CBT Online dari Mana Saja)\n3. Jalur Beasiswa KIP-Kuliah (Bebas Biaya 100% dari Pemerintah)\n\nPendaftaran dapat dilakukan secara online melalui WhatsApp Admissions atau datang ke kampus.'
-          : '🎓 PMB Admissions 2026/2027 offers 3 routes:\n\n1. PMDK Merit Route (High school report cards - No written test)\n2. Regular Route (Online CBT exam from anywhere)\n3. KIP-Kuliah Full Scholarship (100% free government aid)'
+          ? '📋 SYARAT & ALUR PENDAFTARAN PMB TA 2026/2027:\n\nDokumen Persyaratan:\n• Fotokopi Ijazah/SKL SMA/MA/SMK atau Rapor Semester 1-5\n• Pas Foto berwarna ukuran 3x4 & 4x6 (masing-masing 3 lembar)\n• Fotokopi Kartu Keluarga (KK) & KTP\n• Surat Keterangan Sehat & Bebas Buta Warna (untuk prodi Kebidanan & Keperawatan)\n\nJalur Pendaftaran:\n1. PMDK (Prestasi Rapor - Bebas Ujian Tulis)\n2. Reguler (Ujian Computer Based Test / CBT Online)\n3. Beasiswa KIP-Kuliah (Bebas Biaya 100%)\n\nPendaftaran dibuka online 24 Jam via WhatsApp PMB / Portal Kampus.'
+          : '📋 PMB 2026 ADMISSION REQUIREMENTS:\n\nDocuments Needed:\n• High School Diploma / Transcripts (Semesters 1-5)\n• Color Photos (3x4 & 4x6)\n• Copy of Family Card (KK) & ID Card\n• Medical & Color-Blind Check Certificate\n\nRoutes:\n1. PMDK Merit Route (No written exam)\n2. Regular Route (Online CBT exam)\n3. KIP-Kuliah Full Scholarship'
       };
     }
 
     // 3. Beasiswa KIP-Kuliah
-    if (query.includes('kip') || query.includes('beasiswa') || query.includes('gratis') || query.includes('bantuan')) {
+    if (q.includes('kip') || q.includes('beasiswa') || q.includes('gratis') || q.includes('bantuan') || q.includes('bebas biaya')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '🎁 Beasiswa KIP-Kuliah Kemendikbudristek RI:\n\n• Bebas Biaya SPP Kuliah 100% hingga lulus\n• Mendapatkan Uang Saku Bulanan\n• Terbuka untuk lulusan SMA/MA/SMK berprestasi pemegang KIP / KKS / PKH.\n\nKuota terbatas untuk mahasiswa baru STIKES Panca Bhakti!'
-          : '🎁 KIP-Kuliah Full Scholarship:\n\n• 100% Free tuition fees\n• Monthly living allowance provided\n• Open for eligible high-achieving high school graduates.'
+          ? '🎓 BEASISWA KIP-KULIAH KEMENDIKBUDRISTEK RI:\n\nFasilitas Beasiswa:\n• Bebas Biaya SPP & Kuliah 100% hingga lulus\n• Mendapatkan Uang Saku Bulanan dari Pemerintah\n\nSyarat Penerima:\n• Lulusan SMA/MA/SMK tahun berjalan atau maksimal 2 tahun sebelumnya.\n• Pemegang Kartu Indonesia Pintar (KIP) / KKS / PKH atau terdata DTKS.\n• Memiliki prestasi akademik/non-akademik yang baik.\n\n*Kuota resmi terbatas! Segera daftarkan diri Anda di Panitia PMB.'
+          : '🎓 KIP-KULIAH FULL SCHOLARSHIP:\n\nBenefits:\n• 100% Free Tuition Fees through graduation\n• Monthly Living Allowance from Government\n\nEligibility:\n• High school graduates holding Indonesia Smart Card (KIP) or low-income verification.'
       };
     }
 
-    // 4. Biaya Kuliah & SPP
-    if (query.includes('biaya') || query.includes('spp') || query.includes('bayar') || query.includes('uang') || query.includes('rincian')) {
+    // 4. Biaya Kuliah, SPP & Cicilan
+    if (q.includes('biaya') || q.includes('spp') || q.includes('bayar') || q.includes('uang') || q.includes('rincian') || q.includes('harga') || q.includes('cicilan')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '💳 Estimasi Rincian Biaya Kuliah Semester 1:\n\n• S1 Adminkes: SPP Rp 4.500.000 / Semester\n• D3 Kebidanan: SPP Rp 4.800.000 / Semester\n• S1 Keperawatan: SPP Rp 5.500.000 / Semester\n• D3 Rekam Medis: SPP Rp 4.200.000 / Semester\n\n*Tersedia sistem cicilan fleksibel & skema Beasiswa KIP 100% Gratis.'
-          : '💳 Estimated Semester 1 Tuition:\n\n• S1 Healthcare Admin: Rp 4,500,000 / sem\n• D3 Midwifery: Rp 4,800,000 / sem\n• S1 Nursing: Rp 5,500,000 / sem\n• D3 Health Informatics: Rp 4,200,000 / sem'
+          ? '💳 ESTIMASI RINCIAN BIAYA SPP SEMESTER 1:\n\n1. S1 Administrasi Kesehatan (UNGGUL):\n   • SPP Pokok: Rp 4.500.000 / Semester\n   • Praktikum & Modul: Rp 1.500.000\n\n2. D3 Kebidanan (Baik Sekali):\n   • SPP Pokok: Rp 4.800.000 / Semester\n   • Praktikum & Phantom: Rp 1.600.000\n\n3. S1 Keperawatan & Profesi Ners:\n   • SPP Pokok: Rp 5.500.000 / Semester\n   • Praktikum & Lab: Rp 1.800.000\n\n4. D3 Rekam Medis & Infokes (RMIK):\n   • SPP Pokok: Rp 4.200.000 / Semester\n   • Lab Komputer SIMRS: Rp 1.400.000\n\n💡 Catatan: Pembayaran SPP dapat dicicil 2-3 kali per semester. Bagi penerima Beasiswa KIP-Kuliah, biaya adalah Rp 0,- (100% Gratis).'
+          : '💳 TUITION FEES BREAKDOWN (Semester 1):\n\n1. S1 Healthcare Admin: Rp 4,500,000 / Sem\n2. D3 Midwifery: Rp 4,800,000 / Sem\n3. S1 Nursing: Rp 5,500,000 / Sem\n4. D3 Health Informatics: Rp 4,200,000 / Sem\n\n*Flexible installment scheme available.'
       };
     }
 
-    // 5. Lokasi & Alamat
-    if (query.includes('lokasi') || query.includes('alamat') || query.includes('peta') || query.includes('dimana') || query.includes('tempat')) {
+    // 5. Fasilitas & Laboratorium
+    if (q.includes('fasilitas') || q.includes('lab') || q.includes('osce') || q.includes('gedung') || q.includes('perpustakaan') || q.includes('elibrary') || q.includes('komputer')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '📍 Alamat Kampus STIKES Panca Bhakti Pontianak:\n\nJln. Arteri Supadio / A.Yani II, Kubu Raya - Pontianak, Kalimantan Barat 78391.\n\nLokasi sangat strategis dekat dengan RSUD dr. Soedarso & Pusat Kota Pontianak.'
-          : '📍 Campus Address:\n\nJln. Arteri Supadio / A.Yani II, Kubu Raya - Pontianak, West Kalimantan 78391.'
+          ? '🏛️ FASILITAS UNGGULAN KAMPUS STIKES:\n\n• Laboratorium OSCE Clinical Simulation Center\n• Laboratorium Kebidanan & Phantom Persalinan Holistik\n• Laboratorium Rekam Medis Elektronik (RME) & SIMRS\n• Mini Hospital & Ruang Keperawatan Medikal Bedah\n• E-Library OPAC & Ruang Baca Digital\n• Aula Gedung Pertemuan & Wifi Kampus 24 Jam'
+          : '🏛️ CAMPUS FACILITIES:\n\n• OSCE Clinical Simulation Center\n• Midwifery Delivery Phantom Labs\n• Hospital Information System (SIMRS) Computer Lab\n• Mini Hospital Ward\n• E-Library OPAC Digital Resources'
       };
     }
 
-    // 6. Rumah Sakit Mitra & Praktik
-    if (query.includes('rs') || query.includes('rumah sakit') || query.includes('praktik') || query.includes('soedarso') || query.includes('alkadrie')) {
+    // 6. Mitra Rumah Sakit & Lahan Praktik
+    if (q.includes('rs') || q.includes('rumah sakit') || q.includes('praktik') || q.includes('soedarso') || q.includes('alkadrie') || q.includes('mitra') || q.includes('kerjasama')) {
       return {
         matched: true,
         text: lang === 'ID'
-          ? '🏥 Lahan Praktik Klinik & Kemitraan Utama:\n\n• RSUD dr. Soedarso Pontianak (RS Rujukan Utama Kalbar)\n• RSUD Sultan Syarif Mohamad Alkadrie\n• Pemadam Kebakaran Panca Bhakti (K3 & Safety)\n• Jaringan Puskesmas di Kota Pontianak & Kubu Raya'
-          : '🏥 Clinical Partners:\n\n• RSUD dr. Soedarso Pontianak\n• RSUD Sultan Syarif Mohamad Alkadrie\n• Panca Bhakti Fire Dept (K3 Safety)'
+          ? '🏥 LAHAN PRAKTIK KLINIK & KERJASAMA RUMAH SAKIT:\n\n1. RSUD dr. Soedarso Pontianak (Rumah Sakit Rujukan Utama Provinsi Kalbar)\n2. RSUD Sultan Syarif Mohamad Alkadrie Kota Pontianak\n3. Pemadam Kebakaran Panca Bhakti (Mitra Pelatihan K3 & Penanggulangan Bencana)\n4. Jaringan Puskesmas & Klinik Kesehatan se-Kalimantan Barat'
+          : '🏥 CLINICAL HOSPITAL PARTNERS:\n\n1. RSUD dr. Soedarso Pontianak (Main Provincial Tertiary Referral Hospital)\n2. RSUD Sultan Syarif Mohamad Alkadrie\n3. Panca Bhakti Fire Dept (K3 Safety Partner)\n4. Puskesmas Health Centers Network'
       };
     }
 
-    // 7. Directly asking for Admin WA
-    if (query.includes('wa') || query.includes('admin') || query.includes('whatsapp') || query.includes('kontak') || query.includes('hubungi')) {
+    // 7. Visi & Misi Kampus
+    if (q.includes('visi') || q.includes('misi') || q.includes('profil') || q.includes('sejarah') || q.includes('ketua')) {
+      return {
+        matched: true,
+        text: lang === 'ID'
+          ? '🎯 VISI & MISI STIKES PANCA BHAKTI:\n\nVisi:\n"Membangun Program Studi Kesehatan Yang Unggul Dalam Menghasilkan Lulusan Dengan Kemampuan Profesional untuk Bertindak Sebagai Tenaga Kesehatan yang Berkualitas, Profesional, serta Mampu bersaing di ERA Globalisasi."\n\nDipimpin oleh Ketua STIKES Panca Bhakti Pontianak di bawah naungan Yayasan Panca Bhakti Pontianak.'
+          : '🎯 VISION & MISSION:\n\n"Developing superior healthcare study programs producing professional graduates competent to act as high-quality, professional, and globally competitive health personnel."'
+      };
+    }
+
+    // 8. Lokasi, Alamat & Jam Operasional
+    if (q.includes('lokasi') || q.includes('alamat') || q.includes('dimana') || q.includes('peta') || q.includes('buka') || q.includes('jam') || q.includes('kontak')) {
+      return {
+        matched: true,
+        text: lang === 'ID'
+          ? '📍 LOKASI KAMPUS & JAM LAYANAN:\n\nAlamat Lengkap:\nJln. Arteri Supadio / A.Yani II, Kubu Raya - Pontianak, Kalimantan Barat 78391.\n(Dekat Bandara Supadio & RSUD dr. Soedarso)\n\nJam Layanan Kantor Admissions:\n• Senin - Sabtu: 08:00 - 16:00 WIB\n• Pendaftaran Online: 24 Jam via WhatsApp 0823 5013 1717'
+          : '📍 CAMPUS LOCATION & OFFICE HOURS:\n\nAddress:\nJln. Arteri Supadio / A.Yani II, Kubu Raya - Pontianak, West Kalimantan 78391.\n\nOffice Hours:\nMonday - Saturday: 08:00 - 16:00 WIB'
+      };
+    }
+
+    // 9. Portal Subdomain & SIAKAD / Jurnal
+    if (q.includes('siakad') || q.includes('jurnal') || q.includes('jasikes') || q.includes('lppm') || q.includes('library') || q.includes('simpeg') || q.includes('alumni')) {
+      return {
+        matched: true,
+        text: lang === 'ID'
+          ? '🌐 PORTAL SUBDOMAIN DIGITAL KAMPUS:\n\n• SIAKAD Terpadu: siakad.stipaba.ac.id\n• Jurnal JASIKES (OJS): jurnal.stipaba.ac.id\n• E-Library OPAC: library.stipaba.ac.id\n• LPPM Research: lppm.stipaba.ac.id\n• SIMPEG Staff: simpeg.stipaba.ac.id\n• Alumni Network: alumni.stipaba.ac.id'
+          : '🌐 DIGITAL CAMPUS PORTALS:\n\n• SIAKAD Academic: siakad.stipaba.ac.id\n• JASIKES Research Journal: jurnal.stipaba.ac.id\n• E-Library OPAC: library.stipaba.ac.id\n• LPPM Center: lppm.stipaba.ac.id'
+      };
+    }
+
+    // 10. Prospek Karir & Pekerjaan Lulusan
+    if (q.includes('karir') || q.includes('kerja') || q.includes('lulusan') || q.includes('prospek') || q.includes('jadi apa')) {
+      return {
+        matched: true,
+        text: lang === 'ID'
+          ? '💼 PROSPEK KARIR LULUSAN STIKES:\n\n• S1 Adminkes: Manajer Rumah Sakit, Analis Dinas Kesehatan, Verifikator Klaim BPJS Kesehatan.\n• D3 Kebidanan: Bidan Praktik Mandiri (BPM), Bidan VK/NICU RSUD, Klinik KIA.\n• S1 Keperawatan: Perawat ICU/Emergency, Nurse Manager, Perawat Internasional (Jepang).\n• D3 Rekam Medis: Head of Medical Records, Coder ICD-10 BPJS, Analis Data Kesehatan.'
+          : '💼 CAREER PROSPECTS:\n\nHospital Administrators, BPJS Claims Verifiers, ICU Registered Nurses, Independent Midwives, Health Data Analysts.'
+      };
+    }
+
+    // 11. WhatsApp Admin Request
+    if (q.includes('admin') || q.includes('wa') || q.includes('whatsapp') || q.includes('nomor') || q.includes('telp') || q.includes('telepon')) {
       return {
         matched: true,
         isWaRedirect: true,
         text: lang === 'ID'
-          ? '📱 Anda dapat terhubung langsung dengan Panitia PMB / Admin STIKES Panca Bhakti via WhatsApp Hotline:\n\nWhatsApp: 0823 5013 1717 / 0852 4545 4545'
-          : '📱 Contact STIKES Admissions Admin directly on WhatsApp Hotline: +62 823 5013 1717'
+          ? '📱 Hubungi Panitia PMB & Admin Resmi STIKES Panca Bhakti Pontianak via WhatsApp Hotline:\n\n• WA Hotline PMB 1: 0823 5013 1717\n• WA Hotline PMB 2: 0852 4545 4545\n• Email: stikespancabhaktipontianak@gmail.com'
+          : '📱 Contact Admissions Admin on WhatsApp Hotline: +62 823 5013 1717'
       };
     }
 
-    // Fallback: Bot cannot answer -> Direct to WhatsApp Admin
+    // Fallback Redirect to WhatsApp Admin with prefilled user question
     return {
       matched: false,
       isWaRedirect: true,
       text: lang === 'ID'
-        ? '🤖 Maaf, saya belum menemukan jawaban pasti untuk pertanyaan tersebut.\n\nMari saya hubungkan Anda langsung dengan Panitia PMB / Admin Resmi STIKES Panca Bhakti via WhatsApp agar pertanyaan Anda dapat dijawab secara lengkap!'
-        : '🤖 I apologize, I do not have the exact answer to your query.\n\nLet me connect you directly with the Admissions Admin via WhatsApp so you receive complete assistance!'
+        ? `🤖 Pertanyaan menarik!\n\nUntuk pertanyaan spesifik mengenai "${userText}", mari saya hubungkan Anda langsung dengan Panitia PMB / Admin Resmi STIKES Panca Bhakti via WhatsApp agar mendapatkan jawaban lengkap dan resmi!`
+        : `🤖 Interesting question!\n\nFor specific information regarding "${userText}", let me connect you directly with the Admissions Admin on WhatsApp!`
     };
   };
 
@@ -169,11 +214,11 @@ export default function Chatbot({ isDarkMode, lang }) {
         userQuery: messageText
       };
       setMessages((prev) => [...prev, botMessage]);
-    }, 600);
+    }, 500);
   };
 
   const openWhatsApp = (customQuery) => {
-    const queryText = customQuery || 'Halo Admin STIKES Panca Bhakti, saya ingin bertanya info pendaftaran PMB';
+    const queryText = customQuery || 'Halo Admin STIKES Panca Bhakti, saya ingin bertanya info PMB 2026';
     const encoded = encodeURIComponent(queryText);
     window.open(`https://wa.me/${adminWaNumber}?text=${encoded}`, '_blank');
   };
@@ -218,7 +263,7 @@ export default function Chatbot({ isDarkMode, lang }) {
 
       {/* Chat Window Modal */}
       {isOpen && (
-        <div className={`fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[380px] h-[520px] rounded-2xl shadow-2xl border flex flex-col overflow-hidden animate-fadeIn ${
+        <div className={`fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] rounded-2xl shadow-2xl border flex flex-col overflow-hidden animate-fadeIn ${
           isDarkMode 
             ? 'bg-[#001f42] border-blue-900 text-white' 
             : 'bg-white border-slate-200 text-slate-900'
@@ -233,10 +278,10 @@ export default function Chatbot({ isDarkMode, lang }) {
               </div>
               <div>
                 <h3 className="font-extrabold text-sm flex items-center gap-1.5">
-                  <span>STIKES AI & Admin Bot</span>
+                  <span>STIKES Smart AI Assistant</span>
                   <span className="px-1.5 py-0.2 rounded bg-[#c69214] text-slate-950 text-[9px] font-extrabold uppercase">ONLINE</span>
                 </h3>
-                <p className="text-[11px] text-slate-300">Respon Otomatis & Direct WA Admin</p>
+                <p className="text-[11px] text-slate-300">Layanan Informasi Kampus & WA Admin</p>
               </div>
             </div>
 
@@ -257,7 +302,7 @@ export default function Chatbot({ isDarkMode, lang }) {
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
-                <div className="flex items-end gap-2 max-w-[85%]">
+                <div className="flex items-end gap-2 max-w-[88%]">
                   {msg.sender === 'bot' && (
                     <div className="w-7 h-7 rounded-lg bg-[#003265] text-[#c69214] flex items-center justify-center flex-shrink-0 font-bold mb-1 shadow-sm">
                       <Bot className="w-4 h-4" />
@@ -283,11 +328,11 @@ export default function Chatbot({ isDarkMode, lang }) {
                   {msg.timestamp}
                 </span>
 
-                {/* Direct WA Redirect Button if bot couldn't answer or asked for admin */}
+                {/* Direct WA Redirect Button */}
                 {msg.isWaRedirect && (
                   <div className="mt-2 pl-9 w-full">
                     <button
-                      onClick={() => openWhatsApp(msg.userQuery ? `Halo Admin STIKES, tentang "${msg.userQuery}": saya ingin tanya rinciannya` : 'Halo Admin STIKES Panca Bhakti, saya ingin konsultasi PMB 2026')}
+                      onClick={() => openWhatsApp(msg.userQuery ? `Halo Admin STIKES Panca Bhakti, tentang "${msg.userQuery}": mohon informasi selengkapnya` : 'Halo Admin STIKES Panca Bhakti, saya ingin tanya informasi PMB 2026')}
                       className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-transform hover:scale-[1.02]"
                     >
                       <PhoneCall className="w-4 h-4" />
@@ -316,13 +361,14 @@ export default function Chatbot({ isDarkMode, lang }) {
                     handleSendMessage(q);
                   }
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors flex-shrink-0 ${
+                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors flex-shrink-0 flex items-center gap-1 ${
                   q.includes('Admin WA')
                     ? 'bg-emerald-600 text-white border-emerald-500 hover:bg-emerald-500'
                     : (isDarkMode ? 'bg-[#00264d] text-amber-300 border-blue-800 hover:bg-[#003265]' : 'bg-white text-[#003265] border-slate-300 hover:bg-slate-200')
                 }`}
               >
-                {q}
+                <span>{q}</span>
+                <ChevronRight className="w-3 h-3 opacity-60" />
               </button>
             ))}
           </div>
@@ -339,7 +385,7 @@ export default function Chatbot({ isDarkMode, lang }) {
           >
             <input
               type="text"
-              placeholder={lang === 'ID' ? 'Ketik pertanyaan Anda di sini...' : 'Type your question here...'}
+              placeholder={lang === 'ID' ? 'Tanyakan seputar prodi, PMB, SPP, KIP...' : 'Ask about programs, admission, fees...'}
               value={inputMsg}
               onChange={(e) => setInputMsg(e.target.value)}
               className={`flex-1 px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#c69214] ${
