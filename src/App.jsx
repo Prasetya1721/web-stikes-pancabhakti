@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import GeoSummary from './components/GeoSummary';
@@ -14,7 +14,18 @@ import SocialSidebar from './components/SocialSidebar';
 import { translations } from './translations';
 
 export default function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  // Default mode: Mode Siang (Light Mode: false)
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem('app_theme');
+    return savedTheme !== null ? JSON.parse(savedTheme) : false;
+  });
+
+  const handleSetDarkMode = (modeVal) => {
+    const nextVal = typeof modeVal === 'function' ? modeVal(isDarkMode) : modeVal;
+    setIsDarkMode(nextVal);
+    localStorage.setItem('app_theme', JSON.stringify(nextVal));
+  };
+
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [lang, setLang] = useState(() => {
     return localStorage.getItem('app_lang') || 'ID';
@@ -35,7 +46,7 @@ export default function App() {
     }`}>
       <Navbar 
         isDarkMode={isDarkMode} 
-        setIsDarkMode={setIsDarkMode} 
+        setIsDarkMode={handleSetDarkMode} 
         onOpenAbout={() => setIsAboutOpen(true)}
         lang={lang}
         setLang={handleSetLang}
