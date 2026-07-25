@@ -10,6 +10,7 @@ import CampusLifeNews from './components/CampusLifeNews';
 import Footer from './components/Footer';
 import AboutModal from './components/AboutModal';
 import Chatbot from './components/Chatbot';
+import SocialSidebar from './components/SocialSidebar';
 import { translations } from './translations';
 
 export default function App() {
@@ -43,6 +44,9 @@ export default function App() {
         <CampusLifeNews isDarkMode={isDarkMode} lang={lang} t={t} />
       </main>
       <Footer isDarkMode={isDarkMode} lang={lang} t={t} />
+
+      {/* Collapsible Slide Social Media Sidebar (Facebook, IG, YT, WA, Email, Web) */}
+      <SocialSidebar isDarkMode={isDarkMode} lang={lang} />
 
       {/* Interactive Information Chatbot & WA Admin Fallback */}
       <Chatbot isDarkMode={isDarkMode} lang={lang} />
