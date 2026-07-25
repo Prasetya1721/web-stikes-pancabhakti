@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import GeoSummary from './components/GeoSummary';
+import ProgramStudi from './components/ProgramStudi';
+import SubdomainsHub from './components/SubdomainsHub';
+import PMBSection from './components/PMBSection';
+import KemahasiswaanSection from './components/KemahasiswaanSection';
+import CampusLifeNews from './components/CampusLifeNews';
+import Footer from './components/Footer';
+import AboutModal from './components/AboutModal';
+import { translations } from './translations';
+
+export default function App() {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [lang, setLang] = useState('ID');
+
+  const t = translations[lang] || translations.ID;
+
+  return (
+    <div className={`min-h-screen transition-colors duration-300 ${
+      isDarkMode 
+        ? 'bg-[#040c1a] text-slate-100' 
+        : 'bg-slate-50 text-slate-900'
+    }`}>
+      <Navbar 
+        isDarkMode={isDarkMode} 
+        setIsDarkMode={setIsDarkMode} 
+        onOpenAbout={() => setIsAboutOpen(true)}
+        lang={lang}
+        setLang={setLang}
+        t={t}
+      />
+      <main>
+        <Hero isDarkMode={isDarkMode} lang={lang} t={t} />
+        <GeoSummary isDarkMode={isDarkMode} lang={lang} t={t} />
+        <ProgramStudi isDarkMode={isDarkMode} lang={lang} t={t} />
+        <SubdomainsHub isDarkMode={isDarkMode} lang={lang} t={t} />
+        <PMBSection isDarkMode={isDarkMode} lang={lang} t={t} />
+        <KemahasiswaanSection isDarkMode={isDarkMode} lang={lang} t={t} />
+        <CampusLifeNews isDarkMode={isDarkMode} lang={lang} t={t} />
+      </main>
+      <Footer isDarkMode={isDarkMode} lang={lang} t={t} />
+
+      {/* Official About Modal Dialog (Visi Misi, Sambutan Ketua STIKES & Yayasan, Struktur) */}
+      <AboutModal 
+        isOpen={isAboutOpen} 
+        onClose={() => setIsAboutOpen(false)} 
+        isDarkMode={isDarkMode} 
+        lang={lang}
+        t={t}
+      />
+    </div>
+  );
+}

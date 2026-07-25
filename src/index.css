@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --utokyo-navy: #001f42;
+    --utokyo-blue: #003265;
+    --utokyo-gold: #c69214;
+    --utokyo-gold-hover: #b0810f;
+    --utokyo-dark-bg: #040c1a;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* UTokyo Custom Typography & Accent Components */
+.utokyo-heading-line {
+  height: 3px;
+  width: 56px;
+  background-color: #c69214;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+
+.utokyo-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.utokyo-card:hover {
+  transform: translateY(-4px);
+}
+
+.btn-itb-more {
+  background-color: #003265;
+  color: #c69214;
+  border: 1px solid #c69214;
+  transition: all 0.25s ease;
+}
+
+.btn-itb-more:hover {
+  background-color: #c69214;
+  color: #040c1a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #001f42;
+}
+::-webkit-scrollbar-thumb {
+  background: #003265;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c69214;
+}
