@@ -162,7 +162,7 @@ export const translations = {
     },
     services: {
       badge: 'Layanan Digital & Civitas Academica',
-      title: 'Portal Subdomain Terintegrasi',
+      title: 'Portal Terintegritas',
       subtitle: 'Akses langsung ke sistem SIAKAD online, portal jurnal riset OJS, e-library OPAC, hibah LPPM, dan layanan alumni.',
       accessBtn: 'Buka Portal →'
     },
