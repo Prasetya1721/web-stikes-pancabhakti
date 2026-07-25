@@ -37,6 +37,7 @@ export default function Hero({ isDarkMode, lang, t }) {
         {/* Top Header Label */}
         <div className="flex items-center justify-between py-2 border-b border-blue-900/60 mb-4 text-xs">
           <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#c69214] animate-ping" />
             <span className="font-extrabold text-amber-400 uppercase tracking-widest">{h.focusTag}</span>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-slate-300 font-medium">
