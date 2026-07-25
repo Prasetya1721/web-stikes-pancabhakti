@@ -9,6 +9,7 @@ import KemahasiswaanSection from './components/KemahasiswaanSection';
 import CampusLifeNews from './components/CampusLifeNews';
 import Footer from './components/Footer';
 import AboutModal from './components/AboutModal';
+import Chatbot from './components/Chatbot';
 import { translations } from './translations';
 
 export default function App() {
@@ -42,6 +43,9 @@ export default function App() {
         <CampusLifeNews isDarkMode={isDarkMode} lang={lang} t={t} />
       </main>
       <Footer isDarkMode={isDarkMode} lang={lang} t={t} />
+
+      {/* Interactive Information Chatbot & WA Admin Fallback */}
+      <Chatbot isDarkMode={isDarkMode} lang={lang} />
 
       {/* Official About Modal Dialog (Visi Misi, Sambutan Ketua STIKES & Yayasan, Struktur) */}
       <AboutModal 
