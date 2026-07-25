@@ -23,7 +23,7 @@ export const translations = {
       colResearch: 'Riset & Layanan',
     },
     hero: {
-      focusTag: 'UTokyo / STIKES FOCUS',
+      focusTag: 'STIKES FOCUS',
       presidentsLog: 'Jurnal Pimpinan & Riset Unggulan',
       viewAllFocus: 'Lihat Semua Berita Focus >>',
       slides: [
@@ -275,7 +275,7 @@ export const translations = {
       colResearch: 'Research & Services',
     },
     hero: {
-      focusTag: 'UTokyo / STIKES FOCUS',
+      focusTag: 'STIKES FOCUS',
       presidentsLog: 'President’s Log & Research Features',
       viewAllFocus: 'View All Focus Stories >>',
       slides: [
