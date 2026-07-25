@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import GeoSummary from './components/GeoSummary';
@@ -16,7 +16,14 @@ import { translations } from './translations';
 export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [lang, setLang] = useState('ID');
+  const [lang, setLang] = useState(() => {
+    return localStorage.getItem('app_lang') || 'ID';
+  });
+
+  const handleSetLang = (newLang) => {
+    setLang(newLang);
+    localStorage.setItem('app_lang', newLang);
+  };
 
   const t = translations[lang] || translations.ID;
 
@@ -31,7 +38,7 @@ export default function App() {
         setIsDarkMode={setIsDarkMode} 
         onOpenAbout={() => setIsAboutOpen(true)}
         lang={lang}
-        setLang={setLang}
+        setLang={handleSetLang}
         t={t}
       />
       <main>
@@ -45,7 +52,7 @@ export default function App() {
       </main>
       <Footer isDarkMode={isDarkMode} lang={lang} t={t} />
 
-      {/* Collapsible Slide Social Media Sidebar (Facebook, IG, YT, WA, Email, Web) */}
+      {/* Collapsible Slide Social Media Sidebar */}
       <SocialSidebar isDarkMode={isDarkMode} lang={lang} />
 
       {/* Interactive Information Chatbot & WA Admin Fallback */}

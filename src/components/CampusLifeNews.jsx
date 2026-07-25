@@ -25,9 +25,12 @@ export default function CampusLifeNews({ isDarkMode, lang, t }) {
       categoryTag: 'Medicine and Health • Awards',
       image: 'https://stipaba.ac.id/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-09-at-11.46.23.jpeg',
       snippet: lang === 'ID' ? 'Piagam Penghargaan diserahkan langsung oleh Kepala LLDIKTI XI Kalimantan pada Rapat Pimpinan PTS di Ibu Kota Nusantara (IKN).' : 'Charter presented by LLDIKTI XI Region Head at the Private University Leaders Meeting in Ibu Kota Nusantara (IKN).',
-      content: `Pada tanggal 9 Mei 2026, dalam Rapat Koordinasi Pimpinan Perguruan Tinggi Swasta Wilayah XI Kalimantan bertempat di Ibu Kota Nusantara (IKN), Kepala LLDIKTI XI secara resmi menyerahkan Piagam Penghargaan atas raihan Akreditasi "UNGGUL" bagi Program Studi S1 Administrasi Kesehatan STIKES Panca Bhakti Pontianak.
+      content: lang === 'ID' ? `Pada tanggal 9 Mei 2026, dalam Rapat Koordinasi Pimpinan Perguruan Tinggi Swasta Wilayah XI Kalimantan bertempat di Ibu Kota Nusantara (IKN), Kepala LLDIKTI XI secara resmi menyerahkan Piagam Penghargaan atas raihan Akreditasi "UNGGUL" bagi Program Studi S1 Administrasi Kesehatan STIKES Panca Bhakti Pontianak.
       
-Capaian ini menjadi bukti komitmen institusi dalam menyediakan pendidikan tinggi kesehatan bermutu tinggi, bertaraf nasional, serta siap mencetak manajer pelayanan kesehatan handal di Indonesia.`,
+Capaian ini menjadi bukti komitmen institusi dalam menyediakan pendidikan tinggi kesehatan bermutu tinggi, bertaraf nasional, serta siap mencetak manajer pelayanan kesehatan handal di Indonesia.` 
+      : `On May 9, 2026, at the Coordination Meeting of Private University Leaders in Region XI Kalimantan held in Ibu Kota Nusantara (IKN), the Head of LLDIKTI XI officially presented the UNGGUL Accreditation Charter for the S1 Healthcare Administration Program of STIKES Panca Bhakti Pontianak.
+      
+This achievement reflects the institution's commitment to delivering high-quality healthcare education and preparing skilled healthcare managers across Indonesia.`,
       author: 'Office of Communications',
       officialUrl: 'https://stipaba.ac.id/stikes-panca-bhakti-akreditasi-unggul-administrasi-kesehatan/'
     },
@@ -39,9 +42,10 @@ Capaian ini menjadi bukti komitmen institusi dalam menyediakan pendidikan tinggi
       categoryTag: 'Public Health • Press Release',
       image: 'https://stipaba.ac.id/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-08-at-14.13.22-1.webp',
       snippet: lang === 'ID' ? 'Pelaksanaan Tri Dharma Perguruan Tinggi melalui edukasi PHBS, sosialisasi gizi seimbang, dan penyerahan fasilitas sanitasi.' : 'Fulfilling Tri Dharma higher education duties through health education, sanitation kits, and child nutrition socializations.',
-      content: `Sebagai bentuk pelaksanaan Tri Dharma Perguruan Tinggi, Program Studi S1 Administrasi Kesehatan STIKES Panca Bhakti Pontianak menyelenggarakan kegiatan Pengabdian kepada Masyarakat (PKM) di Panti Asuhan Bunda Pengharapan.
+      content: lang === 'ID' ? `Sebagai bentuk pelaksanaan Tri Dharma Perguruan Tinggi, Program Studi S1 Administrasi Kesehatan STIKES Panca Bhakti Pontianak menyelenggarakan kegiatan Pengabdian kepada Masyarakat (PKM) di Panti Asuhan Bunda Pengharapan.
       
-Kegiatan meliputi edukasi PHBS, sosialisasi gizi seimbang anak sekolah, serta penyerahan bantuan fasilitas sanitasi dan paket kesehatan bagi penghuni panti.`,
+Kegiatan meliputi edukasi PHBS, sosialisasi gizi seimbang anak sekolah, serta penyerahan bantuan fasilitas sanitasi dan paket kesehatan bagi penghuni panti.`
+      : `Fulfilling higher education community outreach goals, the S1 Healthcare Administration program conducted outreach activities at Bunda Pengharapan Orphanage, providing healthy lifestyle education, child nutrition awareness, and sanitation facility donations.`,
       author: 'Department of Public Health',
       officialUrl: 'https://stipaba.ac.id/pengabdian-kepada-masyarakat-s1-administrasi-kesehatan-stikes-panca-bhakti-pontianak-di-panti-asuhan-bunda-pengharapan/'
     },
@@ -53,9 +57,10 @@ Kegiatan meliputi edukasi PHBS, sosialisasi gizi seimbang anak sekolah, serta pe
       categoryTag: 'Environment & Sustainability',
       image: 'https://stipaba.ac.id/wp-content/uploads/2026/07/MVIMG_20260627_093607-scaled.webp',
       snippet: lang === 'ID' ? 'Mahasiswa & dosen berkolaborasi menanam 1.000 bibit pohon buah dan tanaman keras untuk pelestarian ekosistem Kalimantan Barat.' : 'Students & faculty collaborate to plant 1,000 fruit and timber tree seedlings for ecosystem conservation in West Kalimantan.',
-      content: `Sebanyak 230 peserta dari STIKES Panca Bhakti Pontianak melaksanakan Aksi Nyata Ekoteologi melalui penanaman 1.000 bibit pohon di kawasan Rumah Pelangi Desa Teluk Bakung.
+      content: lang === 'ID' ? `Sebanyak 230 peserta dari STIKES Panca Bhakti Pontianak melaksanakan Aksi Nyata Ekoteologi melalui penanaman 1.000 bibit pohon di kawasan Rumah Pelangi Desa Teluk Bakung.
       
-Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, dan mendukung pelestarian lingkungan hidup Kalbar.`,
+Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, dan mendukung pelestarian lingkungan hidup Kalbar.`
+      : `Over 230 participants from STIKES Panca Bhakti planted 1,000 tree seedlings at Rumah Pelangi Teluk Bakung to promote environmental protection and flood prevention in West Kalimantan.`,
       author: 'Environment Task Force',
       officialUrl: 'https://stipaba.ac.id/aksi-nyata-ekoteologi-tanam-1000-bibit-pohon-rumah-pelangi/'
     },
@@ -67,6 +72,8 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
       categoryTag: 'Clinical Practice • Medicine',
       image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
       snippet: lang === 'ID' ? 'Pengaplikasian tata kelola administrasi kesehatan & asuhan keperawatan di RS rujukan utama provinsi Kalbar.' : 'Applying health administration and nursing care protocols at the main provincial referral hospital.',
+      content: lang === 'ID' ? `Mahasiswa S1 Administrasi Kesehatan dan Keperawatan STIKES Panca Bhakti resmi diserahterimakan untuk menjalani praktik klinik dan manajemen rumah sakit di RSUD dr. Soedarso Pontianak.`
+      : `Students from Healthcare Administration and Nursing programs officially commenced clinical and hospital administration practicum rotations at RSUD dr. Soedarso Pontianak.`,
       author: 'Clinical Practice Board',
       officialUrl: 'https://stipaba.ac.id/serah-terima-praktik-mahasiswa-administrasi-kesehatan-rsud-soedarso/'
     },
@@ -78,6 +85,8 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
       categoryTag: 'Health & Safety',
       image: 'https://stipaba.ac.id/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-17-at-15.18.36-1.jpeg',
       snippet: lang === 'ID' ? 'Pelatihan Keselamatan dan Kesehatan Kerja (K3) serta simulasi penanggulangan keadaan darurat kebakaran di lingkungan kampus.' : 'Occupational health & safety training alongside emergency evacuation simulations for campus laboratory staff.',
+      content: lang === 'ID' ? `STIKES Panca Bhakti menggelar Pelatihan K3 dan simulasi tanggap darurat kebakaran bersama Tim Pemadam Kebakaran Panca Bhakti Pontianak.`
+      : `STIKES Panca Bhakti held occupational health, safety, and fire emergency evacuation training in collaboration with the Panca Bhakti Fire Department.`,
       author: 'K3 Center',
       officialUrl: 'https://stipaba.ac.id/pelatihan-k3-kampus-stikes/'
     },
@@ -89,6 +98,8 @@ Aksi ini bertujuan menjaga kebersihan udara, mencegah potensi bencana banjir, da
       categoryTag: 'Commencement & Awards',
       image: 'https://stipaba.ac.id/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-14.55.52.jpeg',
       snippet: lang === 'ID' ? 'Prosesi Wisuda Ke-XIX meluluskan wisudawan prodi S1 Adminkes, D3 Kebidanan, S1 Keperawatan, dan D3 Rekam Medis.' : 'The 19th Commencement Ceremony graduated hundreds of Healthcare Admin, Midwifery, Nursing, and Informatics alumni.',
+      content: lang === 'ID' ? `Prosesi Wisuda Ke-XIX STIKES Panca Bhakti Pontianak secara resmi mengukuhkan lulusan Sarjana & Diploma bidang kesehatan yang siap berkontribusi bagi masyarakat.`
+      : `The 19th Commencement Ceremony of STIKES Panca Bhakti officially graduated healthcare professionals across Healthcare Administration, Midwifery, Nursing, and Health Informatics.`,
       author: 'Academic Senate',
       officialUrl: 'https://stipaba.ac.id/wisuda-ke-xix-stikes-panca-bhakti-pontianak/'
     }

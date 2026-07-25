@@ -181,7 +181,7 @@ export default function Navbar({ isDarkMode, setIsDarkMode, onOpenAbout, lang, s
       {isMegaMenuOpen && (
         <div className="fixed inset-0 z-50 top-[108px] bg-[#001f42]/95 backdrop-blur-lg text-white overflow-y-auto border-t border-amber-500/30 animate-fadeIn">
           <div className="max-w-7xl mx-auto px-6 py-10">
-            <div className="flex justify-between items-center pb-6 mb-8 border-b border-blue-900/60">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 mb-8 border-b border-blue-900/60 gap-4">
               <div>
                 <h2 className="text-2xl font-extrabold text-amber-400 flex items-center gap-2 font-sans">
                   <Building2 className="w-6 h-6 text-blue-400" />
@@ -189,12 +189,31 @@ export default function Navbar({ isDarkMode, setIsDarkMode, onOpenAbout, lang, s
                 </h2>
                 <p className="text-xs text-slate-300 mt-1">{n.portalSubtitle}</p>
               </div>
-              <button 
-                onClick={() => setIsMegaMenuOpen(false)}
-                className="p-2 rounded-full bg-slate-800 hover:bg-[#c69214] hover:text-slate-950 text-white transition-colors"
-              >
-                <X className="w-6 h-6" />
-              </button>
+
+              <div className="flex items-center gap-3">
+                {/* Language Selector inside Mega Menu */}
+                <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-900 border border-blue-800">
+                  <button 
+                    onClick={() => setLang('ID')} 
+                    className={`px-3 py-1 rounded text-xs font-bold transition-colors ${lang === 'ID' ? 'bg-[#c69214] text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'}`}
+                  >
+                    🇮🇩 ID (Indonesia)
+                  </button>
+                  <button 
+                    onClick={() => setLang('EN')} 
+                    className={`px-3 py-1 rounded text-xs font-bold transition-colors ${lang === 'EN' ? 'bg-[#c69214] text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'}`}
+                  >
+                    🇬🇧 EN (English)
+                  </button>
+                </div>
+
+                <button 
+                  onClick={() => setIsMegaMenuOpen(false)}
+                  className="p-2 rounded-full bg-slate-800 hover:bg-[#c69214] hover:text-slate-950 text-white transition-colors"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
